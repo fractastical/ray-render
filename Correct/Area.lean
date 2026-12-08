@@ -110,7 +110,7 @@ theorem free_radius_correct (cm : approx c c') :
 /-- The Mandelbrot set is contained in the square [-2, 2]² -/
 lemma mandelbrot_subset_csquare : mandelbrot ⊆ csquare 0 2 := by
   simp only [mandelbrot_eq_multibrot, csquare, Complex.zero_re, sub_zero, Complex.zero_im,
-    subset_setOf]
+    subset_ofPred]
   intro c m
   have r := multibrot_le_two m
   exact ⟨le_trans (Complex.abs_re_le_norm c) r, le_trans (Complex.abs_im_le_norm c) r⟩
@@ -123,7 +123,7 @@ lemma mandelbrot_subset_csquare : mandelbrot ⊆ csquare 0 2 := by
     induction' n with n h generalizing z
     · simp only [Function.iterate_zero, id_eq]
     · simp only [Function.iterate_succ, Function.comp_apply, ← map_pow, ← map_add, h]
-  simp only [mandelbrot, Filter.tendsto_iff_comap, mem_setOf_eq, e, RCLike.norm_conj]
+  simp only [mandelbrot, Filter.tendsto_iff_comap, mem_ofPred_eq, e, RCLike.norm_conj]
 
 /-- The Mandelbrot set is conj symmetric -/
 @[simp] lemma conj_mandelbrot : conj '' mandelbrot = mandelbrot := by

@@ -150,7 +150,7 @@ lemma bottcher_deriv_eqn (m : (c, ↑z) ∈ (superF 2).post) :
   rw [(bottcher_pullback m).fderiv_eq, fderiv_comp, fderiv_comp,
     DifferentiableAt.fderiv_prodMk, fderiv_fst]
   all_goals try fun_prop
-  · simp [Function.comp_def, ← f_f'_iter, s.bottcher_eqn_iter, ← Real.rpow_natCast,
+  · simp [← f_f'_iter, s.bottcher_eqn_iter, ← Real.rpow_natCast,
       mul_comm _ (deriv _ _), norm_deriv_bottcher_eq]
   · exact differentiableAt_bottcher (by simp [← f_f'_iter, s.iter_stays_post m])
   · simp only [Function.comp_apply, ← f_f'_iter, s.bottcher_eqn_iter,
@@ -289,6 +289,6 @@ lemma potential_deriv_eq_deriv (m : c ∉ multibrot 2) :
   have p := multibrotPost m
   rw [potential_deriv_eq_fderiv p, e, ← fderiv_apply_one_eq_deriv, fderiv_comp,
     DifferentiableAt.fderiv_prodMk]
-  · simp only [fderiv_id', ContinuousLinearMap.coe_comp', Function.comp_apply,
+  · simp only [fderiv_fun_id, ContinuousLinearMap.coe_comp, Function.comp_apply,
       ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_id', id_eq]
   all_goals fun_prop (disch := assumption)

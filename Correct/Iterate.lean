@@ -45,7 +45,7 @@ lemma iterate_deriv'_correct (cm : approx c c') (zm : approx z z') (dcm : approx
     by_cases rz : rs.val < z2.val
     · simp only [z2n, rz, ite_true, le_refl, tsub_eq_zero_of_le, Function.iterate_zero, id_eq,
         forall_true_left, true_and, Complex.norm_def, Real.sq_sqrt (Complex.normSq_nonneg _),
-        if_false, fderiv_snd, ContinuousLinearMap.coe_snd', zm, dzm]
+        ite_false, fderiv_snd, ContinuousLinearMap.coe_snd', zm, dzm]
       refine lt_of_le_of_lt rsm (lt_of_lt_of_le rz ?_)
       simp only [Complex.normSq_apply, ← sq, ←hz2, ←hzr2, ←hzi2] at z2n ⊢
       rcases Floating.ne_nan_of_add z2n with ⟨nr, ni⟩

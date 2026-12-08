@@ -23,13 +23,13 @@ def osquare (c : ℂ) (s : ℝ) : Set ℂ :=
 /-- The closed square is closed -/
 lemma isClosed_csquare : IsClosed (csquare c s) := by
   simp only [csquare, ← max_le_iff]
-  simp only [← mem_Iic, ← preimage_setOf_eq, setOf_mem_eq]
+  simp only [← mem_Iic, ← preimage_ofPred_eq, ofPred_mem_eq]
   exact isClosed_Iic.preimage (by fun_prop)
 
 /-- The open square is closed -/
 lemma isOpen_osquare : IsOpen (osquare c s) := by
   simp only [osquare, ← max_lt_iff]
-  simp only [← mem_Iio, ← preimage_setOf_eq, setOf_mem_eq]
+  simp only [← mem_Iio, ← preimage_ofPred_eq, ofPred_mem_eq]
   exact isOpen_Iio.preimage (by fun_prop)
 
 @[measurability] lemma measurableSet_csquare : MeasurableSet (csquare c s) :=
@@ -85,9 +85,9 @@ lemma volume_osquare_finite : volume (osquare c s) ≠ ⊤ := by
 
 /-- The open and closed squares are a.e. equal -/
 lemma osquare_ae_eq_csquare : (osquare c s : Set ℂ) =ᶠ[ae volume] (csquare c s : Set ℂ) := by
-  simp only [MeasureTheory.ae_eq_set, diff_eq_empty.mpr osquare_subset_csquare,
+  simp only [MeasureTheory.ae_eq_set, sdiff_eq_empty.mpr osquare_subset_csquare,
     MeasureTheory.measure_empty, true_and]
-  rw [MeasureTheory.measure_diff osquare_subset_csquare isOpen_osquare.nullMeasurableSet
+  rw [MeasureTheory.measure_sdiff osquare_subset_csquare isOpen_osquare.nullMeasurableSet
     (by finiteness), volume_csquare, volume_osquare, tsub_self]
 
 @[simp] private lemma dyadic_4_to_rat : Dyadic.toRat 4 = 4 := rfl
@@ -110,7 +110,7 @@ lemma osquare_subset_ball (sr : √2 * s ≤ r) : osquare c s ⊆ ball c r := by
     intro x
     simp only [not_le]
     linarith [s0, abs_nonneg x]
-  simp only [csquare, lt, and_self, setOf_false]
+  simp only [csquare, lt, and_self, ofPred_false]
 
 /-- Partition a square into four smaller squares -/
 lemma csquare_partition : csquare c s =
@@ -127,7 +127,7 @@ lemma csquare_partition : csquare c s =
     constructor
     · intro ⟨h1, h2⟩; by_cases y ≤ 0 <;> [left; right] <;> constructor <;> linarith
     · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> constructor <;> linarith
-  simp only [csquare, e, mem_setOf_eq, mem_union]
+  simp only [csquare, e, mem_ofPred_eq, mem_union]
   lia
 
 /-- Squares are `conj` symmetric -/

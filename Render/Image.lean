@@ -159,8 +159,8 @@ def parallel_colors (f : ℕ → Color UInt8) (n chunk : ℕ) : ByteArray :=
   induction' n using Nat.strong_induction_on with n i generalizing o
   rw [parallel_colors']
   by_cases h : n ≤ max 1 chunk
-  · simp only [h, if_true, size_push_colors, ByteArray.size_mkEmpty, zero_add]
-  · simp only [h, if_false, Task.spawn, ByteArray.size_append, i _ (n0_lt_n h), i _ (n1_lt_n h)]
+  · simp only [h, ite_true, size_push_colors, ByteArray.size_mkEmpty, zero_add]
+  · simp only [h, ite_false, Task.spawn, ByteArray.size_append, i _ (n0_lt_n h), i _ (n1_lt_n h)]
     omega
 
 open Fin.NatCast in
@@ -172,11 +172,11 @@ lemma get!_parallel_colors' (f : ℕ → Color UInt8) (n o chunk : ℕ) (k : ℕ
   induction' n using Nat.strong_induction_on with n i generalizing o k
   rw [parallel_colors']
   by_cases h : n ≤ max 1 chunk
-  · simp only [h, if_true, Task.spawn]
+  · simp only [h, ite_true, Task.spawn]
     rw [getElem!_push_colors]
-    · simp only [ByteArray.size_mkEmpty, not_lt_zero', ↓reduceIte, tsub_zero]
+    · simp only [ByteArray.size_mkEmpty, not_lt_zero, ↓reduceIte, tsub_zero]
     · simpa only [ByteArray.size_mkEmpty, zero_add]
-  · simp only [h, if_false, Task.spawn, ByteArray.getElem!_append, size_parallel_colors']
+  · simp only [h, ite_false, Task.spawn, ByteArray.getElem!_append, size_parallel_colors']
     simp only [le_max_iff, not_or, not_le] at h
     by_cases c : k < n/2 * 4
     · simp only [c, ↓reduceIte]
