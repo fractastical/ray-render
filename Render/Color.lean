@@ -239,7 +239,7 @@ noncomputable def Color.val (c : Color UInt8) : Color ℝ :=
     simp only [approx, lo_eq_nan, xn, false_or] at xm
     have e : half_color_error.lo.val ≤ color_error / 2 := by
       rw [half_color_error]
-      apply lo_le (by native_decide)
+      apply lo_le (by decide +kernel)
       have e : (color_error : ℝ) / 2 = (color_error / 2 : ℚ) := by
         simp only [Rat.cast_div, Rat.cast_ofNat]
       rw [e]
