@@ -48,22 +48,22 @@ instance [AddMonoid α] : AddMonoid (Color α) where
   zero_add _ := by simp only [Color.add_def, Color.zero_def, zero_add]
   add_zero _ := by simp only [Color.add_def, Color.zero_def, add_zero]
   nsmul n x := ⟨n • x.r, n • x.g, n • x.b, n • x.a⟩
-  nsmul_zero := by intro x; simp only [zero_smul, Color.zero_def]
-  nsmul_succ := by intro n x; simp only [succ_nsmul, Color.add_def]
+  nsmul_zero := by intro x; simp only [Color.smul_def, zero_smul, Color.zero_def]
+  nsmul_succ := by intro n x; simp only [Color.smul_def, succ_nsmul, Color.add_def]
 
 /-- Colors form a `SubNegMonoid` -/
 instance [SubNegMonoid α] : SubNegMonoid (Color α) where
   sub_eq_add_neg _ _ := by
     simp only [Color.add_def, Color.neg_def, Color.sub_def, sub_eq_add_neg]
   zsmul n x := ⟨n • x.r, n • x.g, n • x.b, n • x.a⟩
-  zsmul_zero' := by intro x; simp only [zero_zsmul, Color.zero_def]
+  zsmul_zero' := by intro x; simp only [Color.smul_def, zero_zsmul, Color.zero_def]
   zsmul_succ' := by
     intro n x
-    simp only [Color.add_def, Color.mk.injEq]
+    simp only [Color.smul_def, Color.add_def, Color.mk.injEq]
     refine ⟨?_, ?_, ?_, ?_⟩ <;> apply SubNegMonoid.zsmul_succ'
   zsmul_neg' := by
     intro n x
-    simp only [Color.neg_def, Color.mk.injEq]
+    simp only [Color.smul_def, Color.neg_def, Color.mk.injEq]
     refine ⟨?_, ?_, ?_, ?_⟩ <;> apply SubNegMonoid.zsmul_neg'
 
 /-- Colors form an additive group -/

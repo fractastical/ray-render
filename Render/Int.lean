@@ -27,7 +27,7 @@ def Int.shiftRightNear (n : ℤ) (k : ℕ) : ℤ :=
   by_cases k0 : k = 0
   · simp [k0]
   generalize ha : (2 : ℤ) ^ (k - 1) = a
-  have ha' : 2 ^ k = 2 * a := by rw [← ha, ← pow_succ']; lia
+  have ha' : 2 ^ k = 2 * a := by rw [← ha, ← pow_succ', Nat.sub_add_cancel (by omega)]
   have a0 : 0 < a := by rw [← ha]; positivity
   have a0' : 2 * a ≠ 0 := by simp [← ha]
   have k2 : (2 : ℝ) ^ k = 2 * a := by simp [← ha, ← pow_succ']; lia
@@ -41,7 +41,11 @@ def Int.shiftRightNear (n : ℤ) (k : ℕ) : ℤ :=
   have e := Int.emod_add_mul_ediv (n + a) (2 * a)
   have m0 := Int.emod_nonneg (n + a) a0'
   have m1 := Int.emod_lt (n + a) a0'
-  lia
+  have c1 : ((2 ^ k : ℕ) : ℤ) = 2 * a := by rw [← ha']; norm_cast
+  have c2 : ((2 ^ k / 2 : ℕ) : ℤ) = a := by rw [Int.natCast_ediv, c1]; simp
+  have e2 : (n + a) / (2 * a) * (2 * a) = 2 * a * ((n + a) / (2 * a)) := mul_comm _ _
+  rw [c1, c2]
+  omega
 
 /-- `shiftRightNear` is within a half -/
 @[bound] lemma Int.shiftRightNear_sq_error (n : ℤ) (k : ℕ) :

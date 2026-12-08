@@ -20,7 +20,7 @@ def Dyadic.toFloat : Dyadic → Float
   | .ofOdd n k _ => (Float.ofInt n).scaleB (-k)
 
 instance : Lean.ToJson Dyadic where
-  toJson x := x.toFloat.toJson
+  toJson x := Lean.toJson x.toFloat
 
 /-- The trace of an area computation -/
 inductive Trace where

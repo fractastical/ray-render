@@ -83,7 +83,7 @@ lemma Disc.approx_def {z : Disc s r e} : approx z z' ↔ ‖z.val - z'‖ ≤ e 
 lemma NormSq.approx_def {q : NormSq s r e} : approx q q' ↔ ‖q.val - q'‖ ≤ e := by rfl
 
 /-- Lossless squaring, with tight result bounds -/
-def Disc.sqr (z : Disc s r e) : Disc (2 * s) (r ^ 2) (2 * r * e + e ^ 2) :=
+@[macro_inline] def Disc.sqr (z : Disc s r e) : Disc (2 * s) (r ^ 2) (2 * r * e + e ^ 2) :=
   -- GPT-5.2 discussion: https://chatgpt.com/share/69534512-5f60-8009-a8e1-7bbb878df438
   let r2 := z.re * z.re
   let i2 := z.im * z.im
@@ -102,7 +102,7 @@ def Disc.sqr (z : Disc s r e) : Disc (2 * s) (r ^ 2) (2 * r * e + e ^ 2) :=
         bound [z.normSq_le'] }
 
 /-- Lossless squaring, with tight result bounds -/
-def Disc.normSq (z : Disc s r e) : NormSq (2 * s) (r ^ 2) (2 * r * e + e ^ 2) where
+@[macro_inline] def Disc.normSq (z : Disc s r e) : NormSq (2 * s) (r ^ 2) (2 * r * e + e ^ 2) where
   a := (z.re * z.re + z.im * z.im).toNat
   r0 := by bound
   e0 := by bound
@@ -121,7 +121,7 @@ def Disc.sqr_and_normSq (z : Disc s r e) :
    ⟨(r2 + i2).toNat, z.normSq.r0, z.normSq.e0, z.normSq.sq_le'⟩)
 
 /-- Lossless addition, with tight result bounds -/
-def Disc.add (z0 : Disc s r0 e0) (z1 : Disc s r1 e1) : Disc s (r0 + r1) (e0 + e1) where
+@[macro_inline] def Disc.add (z0 : Disc s r0 e0) (z1 : Disc s r1 e1) : Disc s (r0 + r1) (e0 + e1) where
   re := z0.re + z1.re
   im := z0.im + z1.im
   r0 := by bound
@@ -133,13 +133,13 @@ def Disc.add (z0 : Disc s r0 e0) (z1 : Disc s r1 e1) : Disc s (r0 + r1) (e0 + e1
     ring_nf
 
 /-- `HAdd` instance to access `add` -/
-instance Disc.instHAdd : HAdd (Disc s r0 e0) (Disc s r1 e1) (Disc s (r0 + r1) (e0 + e1)) where
+@[macro_inline] instance Disc.instHAdd : HAdd (Disc s r0 e0) (Disc s r1 e1) (Disc s (r0 + r1) (e0 + e1)) where
   hAdd z0 z1 := add z0 z1
 
 lemma Disc.add_def {z0 : Disc s r0 e0} {z1 : Disc s r1 e1} : z0 + z1 = add z0 z1 := rfl
 
 /-- Lower precision to `t` bits, rounding to nearest -/
-def Disc.lower (z : Disc s r e) (t : ℕ) (ts : t ≤ s) :
+@[macro_inline] def Disc.lower (z : Disc s r e) (t : ℕ) (ts : t ≤ s) :
     Disc t (r + (√2)⁻¹ / 2 ^ t) (e + (√2)⁻¹ / 2 ^ t) :=
   let d := s - t
   { re := z.re.shiftRightNear d
@@ -159,7 +159,7 @@ def Disc.lower (z : Disc s r e) (t : ℕ) (ts : t ≤ s) :
         bound }
 
 /-- Learn that we're small -/
-def Disc.small (z : Disc s r e) {t : ℝ} (le : ‖z.val‖ ≤ t) : Disc s t e where
+@[macro_inline] def Disc.small (z : Disc s r e) {t : ℝ} (le : ‖z.val‖ ≤ t) : Disc s t e where
   re := z.re
   im := z.im
   r0 := le_trans (norm_nonneg _) le
@@ -170,7 +170,7 @@ def Disc.small (z : Disc s r e) {t : ℝ} (le : ‖z.val‖ ≤ t) : Disc s t e 
     exact le
 
 /-- Don't change `r` and `e` -/
-def Disc.cast (z : Disc s r0 e0) (rr : r0 = r1) (ee : e0 = e1) : Disc s r1 e1 where
+@[macro_inline] def Disc.cast (z : Disc s r0 e0) (rr : r0 = r1) (ee : e0 = e1) : Disc s r1 e1 where
   re := z.re
   im := z.im
   r0 := rr ▸ z.r0

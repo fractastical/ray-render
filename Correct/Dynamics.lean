@@ -37,7 +37,7 @@ lemma fderiv_iterate_succ (n : ℕ) :
     fderiv ℂ (fun p : ℂ × ℂ ↦ (f' 2 p.1)^[n + 1] p.2) (c, z) (dc, dz) =
     fderiv ℂ (fun p : ℂ × ℂ ↦ (f' 2 p.1)^[n] p.2) (c, f' 2 c z)
     (dc, fderiv ℂ (uncurry (f' 2)) (c, z) (dc, dz)) := by
-  simpa only [Function.iterate_one] using fderiv_iterate_add n 1
+  simpa only [Function.iterate_one, Function.uncurry_def] using fderiv_iterate_add n 1
 
 @[simp] lemma fderiv_f' : fderiv ℂ (uncurry (f' 2)) (c, z) (dc, dz) = 2 * z * dz + dc := by
   simp only [Function.uncurry_def, f']

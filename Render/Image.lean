@@ -107,11 +107,8 @@ lemma getElem!_push_colors (f : ℕ → Color UInt8) (n o : ℕ) (d : ByteArray)
       by_cases e3 : k = d.size + 3; · simp [e3]
       simp only [← ne_eq] at e0 e1 e2 e3
       by_cases lt0 : k < d.size
-      · have lt1 : k < d.size + 1 := by omega
-        have lt2 : k < d.size + 2 := by omega
-        have lt3 : k < d.size + 3 := by omega
-        have lt4 : k < d.size + 4 := by omega
-        simp only [lt0, lt1, lt2, lt3, lt4, if_true]
+      · have lt4 : k < d.size + 4 := by omega
+        simp only [lt0, lt4, e0, e1, e2, e3, ↓reduceIte]
       · have ge : d.size + 4 ≤ k := by omega
         have e0 : o + (1 + (k - (d.size + 4)) / 4) = o + (k - d.size) / 4 := by omega
         have e1 : k - d.size = k - (d.size + 4) + 4 := by omega

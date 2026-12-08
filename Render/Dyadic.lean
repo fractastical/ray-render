@@ -1,7 +1,7 @@
 import Interval.Approx.Dyadic
 import Interval.Misc.Decimal
 import Mathlib.Data.Int.Bitwise
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 ## Dyadic facts
@@ -220,8 +220,8 @@ lemma Dyadic.shiftLeftNat_eq_mul_pow {x : Dyadic} {k : ℕ} : x <<< k = x * 2 ^ 
   cases x with
   | zero => rfl
   | ofOdd x n h =>
-    simp only [instHShiftLeftNat, instHShiftLeftInt, Dyadic.shiftLeft, Dyadic.zero_eq, ← toRat_inj,
-      toRat_ofOdd_eq_mul_two_pow, neg_sub, toRat_mul, zpow_neg, toRat_pow,
+    have e : Dyadic.ofOdd x n h <<< k = .ofOdd x (n - k) h := rfl
+    simp only [e, ← toRat_inj, toRat_ofOdd_eq_mul_two_pow, neg_sub, toRat_mul, zpow_neg, toRat_pow,
       (by decide : toRat 2 = 2)]
     rw [zpow_sub₀ (by decide), zpow_natCast]
     ring

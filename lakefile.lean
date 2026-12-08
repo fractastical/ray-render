@@ -9,7 +9,7 @@ package render where
   ]
   testDriver := "RenderTest"
 
-require "leanprover-community" / "mathlib" @ git "master"
+require "leanprover-community" / "mathlib" @ git "v4.35.0"
 require "girving" / "interval" @ git "main"
 require "girving" / "ray" @ git "main"
 

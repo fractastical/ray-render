@@ -16,7 +16,7 @@ lemma escape_of_threshold_lt {t e : Dyadic} {r' e' : ℝ} {q : NormSq s r' e'} {
     t.toRat ^ 2 < q' := by
   have le_q' : q.val - e.toRat ≤ q' := by simp [NormSq.approx_def, abs_le] at a; linarith
   refine lt_of_lt_of_le ?_ le_q'
-  simp only [threshold, Dyadic.monoidPow_eq_instPowNat, ← Nat.cast_lt (α := ℤ)] at lt
+  simp only [threshold, ← Nat.cast_lt (α := ℤ)] at lt
   replace lt := lt_of_le_of_lt (Int.self_le_toNat _) lt
   rw [← Int.cast_lt (R := Dyadic)] at lt
   replace lt := lt_of_le_of_lt Dyadic.le_ceil lt

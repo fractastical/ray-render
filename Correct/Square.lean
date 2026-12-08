@@ -133,7 +133,8 @@ lemma csquare_partition : csquare c s =
 /-- Squares are `conj` symmetric -/
 @[simp] lemma csquare_conj_symmetric {z : ℂ} : z ∈ csquare (conj c) s ↔ conj z ∈ csquare c s := by
   simp [csquare, abs_le]
-  lia
+  intro _ _
+  constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
 /-- Squares are `conj` symmetric -/
 lemma conj_csquare : conj '' csquare c s = csquare (conj c) s := by
